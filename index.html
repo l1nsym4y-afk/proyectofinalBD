@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador de Compras y Precios Familiares</title>
+    <!-- Importación de fuentes premium desde Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,133 +12,174 @@
 </head>
 <body>
 
+    <!-- Contenedor para el efecto interactivo de lluvia de alimentos -->
     <div id="contenedor-lluvia" class="lluvia-bg"></div>
 
     <header>
         <h1>Simulador Web de Crisis</h1>
-        <p>Herramienta Interactiva Premium: Canasta Alimentaria y Presupuesto Familiar</p>
+        <p>Herramienta Interactiva Multi-Producto: Canasta Alimentaria y Presupuesto Familiar</p>
     </header>
 
     <nav>
         <ul>
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#contexto">Contexto</a></li>
-            <li><a href="#simulador">Simulador</a></li>
+            <li><a href="#simulador">Simulador Multi-Producto</a></li>
             <li><a href="#casos">Casos de Prueba</a></li>
             <li><a href="#conclusiones">Conclusiones</a></li>
         </ul>
     </nav>
 
     <main>
+        <!-- SECCIÓN INICIO -->
         <section id="inicio" class="card">
             <h2>Inicio</h2>
-            <p>Bienvenido al <strong>Simulador Combinado de Precios y Compras Familiares</strong>. Esta aplicación web educativa fusiona el análisis del incremento de precios de la canasta familiar con el control del presupuesto del hogar. Su objetivo es calcular de manera interactiva el porcentaje de aumento en los productos esenciales y evaluar de forma dinámica si los ingresos cubren las necesidades básicas.</p>
+            <p>Bienvenido al <strong>Simulador Combinado de Precios y Compras Familiares</strong>. Esta versión avanzada permite la evaluación simultánea de múltiples productos de la canasta básica de manera coordinada. Su objetivo es calcular de manera interactiva el porcentaje de aumento global y evaluar si el presupuesto del hogar resiste el impacto conjunto de la inflación.</p>
         </section>
 
+        <!-- SECCIÓN CONTEXTO -->
         <section id="contexto" class="card">
             <h2>Contexto del Desafío</h2>
-            <p>El incremento de precios y los rumores de escasez generan variaciones constantes en el costo de los alimentos básicos. Las familias deben adaptar sus compras semanales a presupuestos limitados. Este simulador ayuda a visualizar con precisión cuánto dinero extra se gasta hoy en comparación con periodos anteriores y optimiza la toma de decisiones financieras en el hogar.</p>
+            <p>La inflación rara vez afecta a un solo producto de forma aislada. Cuando suben los precios de la carne, los lácteos y las verduras al mismo tiempo, el impacto en la economía del hogar se multiplica. Analizar el presupuesto familiar cargando múltiples artículos simultáneamente ofrece una proyección realista y fidedigna de las finanzas actuales.</p>
         </section>
 
+        <!-- SECCIÓN SIMULADOR MULTI-PRODUCTO -->
         <section id="simulador" class="card">
             <h2>Simulador de Presupuesto y Canasta Familiar</h2>
-            <p>Ingresa los datos de tu presupuesto y los costos de los productos básicos para evaluar el impacto económico:</p>
+            <p>Paso 1: Define el presupuesto de tu hogar. Paso 2: Añade múltiples alimentos para armar tu canasta básica.</p>
             
             <form id="form-simulador" onsubmit="event.preventDefault();">
-                <div class="form-group">
-                    <label for="presupuesto-familiar">💰 Presupuesto Disponible Familiar (Bs):</label>
-                    <input type="number" id="presupuesto-familiar" min="0" placeholder="Ej. 500" required>
-                </div>
-
-                <hr class="separador">
-                <h3>Datos del Alimento a Evaluar</h3>
-
-                <div class="form-group">
-                    <label for="nombre-producto">🛒 Selecciona un Alimento de la Canasta Básica:</label>
-                    <select id="nombre-producto">
-                        <option value="Carne de Res">🥩 Carne de Res (Kilo)</option>
-                        <option value="Pollo">🍗 Pollo Entero (Kilo)</option>
-                        <option value="Pescado">🐟 Pescado (Unidad/Kilo)</option>
-                        <option value="Huevos">🥚 Huevos (Maple/Maple entero)</option>
-                        
-                        <option value="Queso">🧀 Queso Fresco (Unidad/Kilo)</option>
-                        <option value="Leche">🥛 Leche (Bolsa/Litro)</option>
-
-                        <option value="Arroz">🍚 Arroz (Unidad/Kilo)</option>
-                        <option value="Papa">🥔 Papa (Arroba/Kilo)</option>
-                        <option value="Fideo">🍝 Fideo (Paquete)</option>
-                        <option value="Tomate">🍅 Tomate (Kilo)</option>
-                        <option value="Zanahoria">🥕 Zanahoria (Amarro)</option>
-                        <option value="Plátano">🍌 Plátano (Docena)</option>
-                        <option value="Manzana">🍎 Manzana (Kilo)</option>
-                        <option value="Frutilla">🍓 Frutilla (Kilo)</option>
-                        <option value="Brócoli">🥦 Brócoli (Unidad)</option>
-                        
-                        <option value="OTRO">✍️ Escribir otro alimento...</option>
-                    </select>
-                </div>
-
-                <div id="grupo-producto-personalizado" class="form-group hidden-element">
-                    <label for="producto-personalizado">📝 Escribe el nombre del alimento:</label>
-                    <input type="text" id="producto-personalizado" placeholder="Ej. Carne de cerdo, Lenteja, Limón...">
-                </div>
-
-                <div class="form-group">
-                    <label for="precio-anterior">📉 Precio Anterior (Bs):</label>
-                    <input type="number" id="precio-anterior" min="0" step="0.1" placeholder="Ej. 8" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="precio-actual">📈 Precio Actual (Bs):</label>
-                    <input type="number" id="precio-actual" min="0" step="0.1" placeholder="Ej. 11" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="cantidad-semanal">⚖️ Cantidad Consumida por Semana:</label>
-                    <input type="number" id="cantidad-semanal" min="1" placeholder="Ej. 2" required>
+                <!-- Bloque Fijo: Presupuesto Global -->
+                <div class="form-group bg-resaltado">
+                    <label for="presupuesto-familiar">💰 Presupuesto Total Disponible (Bs):</label>
+                    <input type="number" id="presupuesto-familiar" min="0" placeholder="Ej. 600" required>
                 </div>
 
                 <div class="form-group">
                     <label for="numero-semanas">📅 Número de Semanas a Proyectar:</label>
-                    <input type="number" id="numero-semanas" min="1" placeholder="Ej. 4" required>
+                    <input type="number" id="numero-semanas" min="1" value="4" placeholder="Ej. 4" required>
+                </div>
+
+                <hr class="separador">
+                <h3>Añadir Alimento a la Lista</h3>
+
+                <div class="form-group">
+                    <label for="nombre-producto">🛒 Selecciona un Alimento:</label>
+                    <select id="nombre-producto">
+                        <!-- Categoría Lácteos y Derivados -->
+                        <optgroup label="🥛 Lácteos y Variedad">
+                            <option value="Yogurt">🥛 Yogurt (Litro/Botella)</option>
+                            <option value="Leche">🥛 Leche (Litro)</option>
+                            <option value="Queso">🧀 Queso Fresco (Kilo)</option>
+                            <option value="Mantequilla">🧈 Mantequilla (Pote)</option>
+                        </optgroup>
+                        <!-- Categoría Proteínas -->
+                        <optgroup label="🥩 Carnes y Proteínas">
+                            <option value="Carne de Res">🥩 Carne de Res (Kilo)</option>
+                            <option value="Pollo">🍗 Pollo Entero (Kilo)</option>
+                            <option value="Pescado">🐟 Pescado (Unidad/Kilo)</option>
+                            <option value="Huevos">🥚 Huevos (Maple)</option>
+                        </optgroup>
+                        <!-- Categoría Abarrotes -->
+                        <optgroup label="🍚 Abarrotes Esenciales">
+                            <option value="Arroz">🍚 Arroz (Kilo)</option>
+                            <option value="Fideo">🍝 Fideo (Paquete)</option>
+                            <option value="Azúcar">🍬 Azúcar (Kilo)</option>
+                            <option value="Aceite">🧴 Aceite de Cocina (Litro)</option>
+                            <option value="Café">☕ Café Soluble (Frasco)</option>
+                        </optgroup>
+                        <!-- Categoría Verduras -->
+                        <optgroup label="🥕 Verduras y Tubérculos">
+                            <option value="Papa">🥔 Papa (Arroba)</option>
+                            <option value="Tomate">🍅 Tomate (Kilo)</option>
+                            <option value="Zanahoria">🥕 Zanahoria (Amarro)</option>
+                        </optgroup>
+                        <!-- Opción Personalizada -->
+                        <option value="OTRO">✍️ Escribir otro alimento...</option>
+                    </select>
+                </div>
+
+                <!-- Campo dinámico para 'OTRO' -->
+                <div id="grupo-producto-personalizado" class="form-group hidden-element">
+                    <label for="producto-personalizado">📝 Nombre del alimento personalizado:</label>
+                    <input type="text" id="producto-personalizado" placeholder="Ej. Carne de cerdo, Lenteja...">
+                </div>
+
+                <div class="fila-inputs">
+                    <div class="form-group">
+                        <label for="precio-anterior">📉 Precio Anterior (Bs):</label>
+                        <input type="number" id="precio-anterior" min="0" step="0.1" placeholder="Ej. 12">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="precio-actual">📈 Precio Actual (Bs):</label>
+                        <input type="number" id="precio-actual" min="0" step="0.1" placeholder="Ej. 15">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cantidad-semanal">⚖️ Cantidad Semanal:</label>
+                        <input type="number" id="cantidad-semanal" min="1" placeholder="Ej. 2">
+                    </div>
                 </div>
 
                 <div class="btn-container">
-                    <button type="button" id="btn-calcular" class="btn-primary">⚡ Calcular Impacto</button>
-                    <button type="button" id="btn-limpiar" class="btn-secondary">🔄 Limpiar Datos</button>
+                    <button type="button" id="btn-agregar" class="btn-agregar">➕ Añadir Producto a la Lista</button>
+                </div>
+
+                <!-- Tabla Temporal del Carrito Activo -->
+                <div id="contenedor-tabla-temporal" class="tabla-responsiva hidden-element">
+                    <h4 style="margin-top: 1.5rem; color: #0072ff;">📋 Productos en la Canasta Actual:</h4>
+                    <table id="tabla-temporal">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>P. Ant.</th>
+                                <th>P. Act.</th>
+                                <th>Cant/Sem</th>
+                                <th>% Subida</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-temporal">
+                            <!-- Inyección JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="btn-container sub-botones" style="margin-top: 2rem;">
+                    <button type="button" id="btn-calcular" class="btn-primary" disabled>⚡ Calcular Impacto Total</button>
+                    <button type="button" id="btn-limpiar" class="btn-secondary">🔄 Limpiar Todo</button>
                 </div>
             </form>
         </section>
 
+        <!-- SECCIÓN RESULTADOS MULTI-PRODUCTO -->
         <section id="resultados" class="card hidden-element">
-            <h2>📊 Resultados del Análisis</h2>
+            <h2>📊 Resultados del Análisis Combinado</h2>
             
-            <div id="tarjeta-inflacion" class="info-box">
-                </div>
-
-            <div id="tarjeta-presupuesto" class="info-box">
-                </div>
+            <div id="tarjeta-inflacion" class="info-box"></div>
+            <div id="tarjeta-presupuesto" class="info-box"></div>
 
             <div class="tabla-responsiva">
-                <h3>Resumen de Gastos Proyectados</h3>
+                <h3>Desglose de Impacto Financiero Global</h3>
                 <table>
                     <thead>
                         <tr>
-                            <th>Concepto</th>
-                            <th>Antes</th>
-                            <th>Ahora (Actual)</th>
-                            <th>Diferencia / Impacto</th>
+                            <th>Concepto Económico</th>
+                            <th>Antes (Histórico)</th>
+                            <th>Ahora (Con Inflación)</th>
+                            <th>Incremento Absoluto</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Gasto Semanal</td>
+                            <td><strong>Gasto Semanal Combinado</strong></td>
                             <td id="gasto-semanal-ant">0 Bs</td>
                             <td id="gasto-semanal-act">0 Bs</td>
                             <td id="dif-semanal" class="text-orange">0 Bs</td>
                         </tr>
                         <tr>
-                            <td>Gasto Total Proyectado</td>
+                            <td><strong>Gasto Total Proyectado</strong></td>
                             <td id="gasto-total-ant">0 Bs</td>
                             <td id="gasto-total-act">0 Bs</td>
                             <td id="dif-total" class="text-red">0 Bs</td>
@@ -147,37 +189,34 @@
             </div>
         </section>
 
+        <!-- SECCIÓN CASOS DE ESTUDIO -->
         <section id="casos" class="card">
             <h2>Casos de Estudio para Probar</h2>
-            <p>Verifica la precisión del simulador usando los datos establecidos por el documento oficial:</p>
+            <p>Prueba cargando simultáneamente múltiples elementos para validar el comportamiento del simulador:</p>
             <div class="tabla-responsiva">
                 <table>
                     <thead>
                         <tr>
-                            <th>Caso de Prueba</th>
-                            <th>Entradas de Datos</th>
-                            <th>Resultados Esperados</th>
+                            <th>Caso Simultáneo</th>
+                            <th>Productos y Entradas</th>
+                            <th>Resultados Esperados Simultáneos</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>Prueba Inflación (Caso 2)</strong></td>
-                            <td>Arroz: Antes 8 Bs | Actual 11 Bs.<br>Cantidad: 10 unidades mensuales.</td>
-                            <td>Incremento del <strong>37.5%</strong>. Gasto extra total de <strong>30 Bs</strong> en el periodo.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Prueba Presupuesto (Caso 4)</strong></td>
-                            <td>Presupuesto: 500 Bs.<br>Total de Compra Realizada: 580 Bs.</td>
-                            <td>El presupuesto **no alcanza**. Indica un saldo faltante de **80 Bs** (Nivel de gasto Alto).</td>
+                            <td><strong>Canasta Escolar/Desayuno</strong></td>
+                            <td>Presupuesto: 400 Bs (4 semanas)<br>1. Yogurt: Ant 13.00 | Act 16.50 | Cant 2<br>2. Fideo: Ant 6.00 | Act 7.50 | Cant 4</td>
+                            <td>El sistema acumulará ambos costos, mostrará el porcentaje individual de cada uno en la tabla y destacará la inflación masiva combinada en la caja de resultados.</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
+        <!-- SECCIÓN CONCLUSIONES -->
         <section id="conclusiones" class="card">
             <h2>Conclusiones</h2>
-            <p>La combinación de indicadores de precios y presupuestos demuestra que la inflación de los alimentos básicos reduce directamente la capacidad de ahorro familiar. Cuando los incrementos porcentuales superan el 20%, los presupuestos fijos quedan obsoletos de inmediato, obligando a las familias a reducir cantidades o buscar fuentes de financiamiento adicionales para cubrir la canasta básica.</p>
+            <p>La simulación simultánea de múltiples variables demuestra de manera concluyente que la inflación acumulada socava de manera exponencial el poder adquisitivo. Evaluar los artículos conjuntamente previene errores de planificación, permitiendo establecer de manera gráfica qué alimentos específicos generan el mayor desfase económico en el hogar.</p>
         </section>
     </main>
 

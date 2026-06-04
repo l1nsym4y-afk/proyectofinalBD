@@ -1,49 +1,55 @@
-# 📊 Simulador Dinámico Premium de Canasta Básica y Presupuesto Familiar
+# 📊 Simulador Dinámico Premium de Canasta Básica y Presupuesto Familiar Multi-Producto
 
 ## 👤 Datos del Autor y Contexto Académico
 * **Estudiante:** Mayerlind Lindsey Layme Cuellar
 * **Materia:** Programación Web I
 * **Carrera:** Informática — Universidad Mayor de San Andrés (UMSA)
-* **Proyecto:** Simulador Técnico de Crisis Económica (Integración Avanzada: Escenarios B + D)
+* **Proyecto:** Simulador Técnico de Crisis Económica (Integración Avanzada de Escenarios B + D con Carga Simultánea y Control Dual de Porcentajes)
 
 ---
 
 ## 📝 1. Descripción General del Proyecto
-Esta aplicación web interactiva y responsiva ha sido desarrollada con fines educativos para analizar las variaciones de costos de la canasta alimentaria familiar (**Escenario B**) y su compatibilidad algorítmica con el presupuesto mensual del hogar (**Escenario D**). 
+Esta aplicación web interactiva representa una evolución técnica en el modelado de presupuestos familiares. A diferencia de los simuladores unidimensionales tradicionales, este sistema permite la **evaluación simultánea y coordinada de múltiples productos de la canasta básica** en un solo ciclo de cómputo.
 
-El sistema permite automatizar el cálculo inflacionario de productos críticos de la canasta familiar y contrastar los totales proyectados con los ingresos del hogar para emitir diagnósticos financieros inmediatos.
+El núcleo del sistema integra un carrito dinámico que acumula las variaciones de precios (histórico vs. actual) e inflaciones individuales de cada alimento (**Escenario B**), procesándolas en conjunto mediante lógica algorítmica para contrastar el gasto total proyectado contra el presupuesto mensual real del hogar (**Escenario D**).
 
 ---
 
 ## 🎨 2. Innovaciones de Interfaz y UX/UI Implementadas
 
-El proyecto destaca por una experiencia de usuario moderna y estilizada mediante las siguientes características visuales y lógicas:
+El diseño ha sido optimizado bajo principios modernos de usabilidad, estética limpia y retroalimentación interactiva:
 
-### 🅰️ Tipografías de Diseño Premium
-* **Títulos Fuertes (`Montserrat`):** Aplicada en encabezados, botones y tablas para otorgar un peso visual imponente, limpio y de alta jerarquía.
-* **Lectura Regular (`Plus Jakarta Sans`):** Una fuente redondeada de última generación que reduce la fatiga visual y optimiza la legibilidad de datos numéricos.
+### 🅰️ Tipografías
+* **Títulos Fuertes (`Montserrat`):** Utilizada en encabezados, botones estratégicos y estructuras de tablas para proveer una jerarquía visual imponente, limpia y de corte profesional.
+* **Lectura Regular (`Plus Jakarta Sans`):** Una fuente de última generación que reduce significativamente la fatiga visual, optimizando la legibilidad de reportes numéricos y tablas de datos.
 
-### 🍏 Lluvia Dinámica Tridimensional (3D)
-* **Algoritmo Procedural Continuo:** Generación asíncrona en segundo plano de elementos de la canasta básica (`🍎, 🥦, 🥩, 🍗, 🥛, 🧀`).
-* **Profundidad Espacial:** Cada elemento calcula dinámicamente mediante JavaScript su tamaño (de `0.8rem` a `3.2rem`), opacidad y velocidad de caída, simulando un entorno tridimensional interactivo.
+### 🍎 Lluvia Dinámica Tridimensional (3D) de Alimentos
+* **Algoritmo Procedural Asíncrono:** Generación continua en segundo plano de elementos representativos de la canasta familiar (`🍎, 🥦, 🥩, 🍗, 🥛, 🧀,...`) inyectados directamente en el DOM mediante JavaScript.
+* **Profundidad y Física Espacial:** Cada elemento calcula aleatoriamente su tamaño (de `0.8rem` a `3.2rem`), opacidad y velocidad de caída (`Keyframes`), simulando un entorno tridimensional inmersivo que no interfiere con la lectura de las tarjetas de contenido.
 
-### 🛒 Formulario Inteligente y Flexible
-* **Lista de Alimentos Expandida:** Menú desplegable enriquecido que incluye proteínas críticas (carne de res, pollo, pescado, huevos) y lácteos.
-* **Inyección en el DOM:** Modifica la estructura de campos en tiempo real si el usuario decide escribir manualmente un producto personalizado mediante la opción *"Escribir otro alimento..."*.
+### 🛒 Motor de Canasta Colectiva con Catálogo Expandido
+* **Categorización Estructurada de Alimentos:** Menú desplegable enriquecido y organizado jerárquicamente por grupos alimenticios críticos:
+  * **Lácteos y Variedad:** Yogurt, Leche, Queso Fresco, Mantequilla.
+  * **Carnes y Proteínas:** Carne de Res, Pollo Entero, Pescado, Huevos.
+  * **Abarrotes Esenciales:** Arroz, Fideo, Azúcar, Aceite de Cocina, Café Soluble.
+  * **Verduras y Tubérculos:** Papa, Tomate, Zanahoria.
+* **Formulario Inteligente Extensible:** Modifica dinámicamente la interfaz mediante JavaScript si el usuario selecciona la opción *"Escribir otro alimento..."*, desplegando un campo de texto extra con transiciones suaves.
+* **Tabla de Control Temporal:** Muestra en tiempo real los productos acumulados en la sesión actual antes de ejecutar los cálculos globales, permitiendo al usuario quitar elementos específicos individualmente si comete un error.
 
 ---
 
-## ⚙️ 3. Estructura del Algoritmo Matemático
+## ⚙️ 3. Estructura del Algoritmo Matemático Colectivo
 
-El núcleo lógico del simulador opera procesando variables cuantitativas basadas en las siguientes directrices financieras:
+Cuando el usuario añade múltiples productos y presiona **"Calcular Impacto Total"**, la lógica matemática procesa las variables de forma matricial aplicando las siguientes directrices financieras:
 
-| Módulo Calculado | Fórmula / Lógica Aplicada | Salida Esperada en Interfaz |
+| Módulo Calculado | Modelo Lógico / Fórmula Aplicada | Salida Esperada en Interfaz |
 | :--- | :--- | :--- |
-| **Porcentaje de Inflación** | `((Precio Actual - Precio Anterior) / Precio Anterior) * 100` | Tasa porcentual directa del encarecimiento del producto. |
-| **Gasto Semanal Proyectado** | `Precio * Cantidad Semanal` | Comparativa relacional del impacto financiero a corto plazo. |
-| **Balance de Presupuesto** | `Presupuesto Disponible - Gasto Total Proyectado` | Clasificación semántica del impacto: **Bajo**, **Medio** o **Alto (Crítico)**. |
+| **Inflación Individual** | $$\Delta\% = \left( \frac{\text{Precio Actual} - \text{Precio Anterior}}{\text{Precio Anterior}} \right) \times 100$$ | Evaluado al vuelo e inyectado como un indicador visual (*badge*) por cada ítem en la tabla intermedia. |
+| **Inflación Ponderada Global** | $$\left( \frac{\sum \text{Gasto Actual} - \sum \text{Gasto Anterior}}{\sum \text{Gasto Anterior}} \right) \times 100$$ | Tasa macro unificada que destaca en la tarjeta de resultados con un diseño de gran escala (`2.3rem` y peso `800`). |
+| **Gasto Total Proyectado** | $$\sum (\text{Precio Actual} \times \text{Cantidad Semanal}) \times \text{Semanas}$$ | Costo macro consolidado que representa sostener el consumo alimentario combinado a mediano plazo. |
+| **Balance de Presupuesto** | $$\text{Presupuesto Disponible} - \text{Gasto Total Proyectado}$$ | Saldo final con diagnóstico semántico de impacto económico (**Bajo**, **Medio** o **Alto/Crítico**). |
 
-> ⚠️ **Nota Técnica de Validación:** El código incluye validaciones estrictas que bloquean operaciones con datos vacíos, caracteres no numéricos o valores menores o iguales a cero, garantizando la integridad de las estadísticas.
+> ⚠️ **Nota Técnica de Validación:** El sistema cuenta con mecanismos de control estrictos que bloquean el ingreso de strings vacíos, caracteres no numéricos o valores menores o iguales a cero en los precios y cantidades, garantizando reportes estadísticos libres de errores sintácticos o desbordamientos.
 
 ---
 
@@ -53,9 +59,9 @@ El proyecto mantiene una distribución limpia bajo estándares profesionales de 
 
 ```text
 proyectofinalBD/
-├── index.html          # Estructura semántica HTML5 y carga de fuentes.
+├── index.html          # Estructura semántica, accesibilidad y contenedores globales.
 ├── css/
-│   └── estilos.css     # Estilos Neon-Pastel, Glassmorphism y Keyframes.
+│   └── estilos.css     # Estilos responsivos, variables raíz, badges e inflación macro.
 ├── js/
-│   └── script.js       # Lógica matemática, control del DOM y lluvia 3D.
+│   └── script.js       # Estado de canasta, manipulación del DOM, lógica y lluvia 3D.
 └── README.md           # Documentación técnica del proyecto (Este archivo).
